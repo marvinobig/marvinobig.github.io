@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://marvinobig.github.io/sitemap.xml
