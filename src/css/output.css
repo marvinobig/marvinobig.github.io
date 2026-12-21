@@ -286,6 +286,12 @@
       border-color: color-mix(in oklab, var(--color-ink) 30%, transparent);
     }
   }
+  .border-ink\/50 {
+    border-color: color-mix(in srgb, #221848 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-ink) 50%, transparent);
+    }
+  }
   .bg-cream {
     background-color: var(--color-cream);
   }
@@ -386,6 +392,9 @@
   @media (width >= 48rem) {
     .md\:p-8 {
       padding: calc(var(--spacing) * 8);
+    }
+    .md\:p-10 {
+      padding: calc(var(--spacing) * 10);
     }
     .md\:text-6xl {
       font-size: var(--text-6xl);
