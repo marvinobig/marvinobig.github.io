@@ -1,1 +1,18 @@
 @import "tailwindcss";
+
+@theme {
+    --font-sans: "Nunito", "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+    --color-cream: #FFF7EC;
+    --color-lavender: #CDB8FB;
+    --color-peach: #FFD0B0;
+    --color-mint: #B8F0D6;
+    --color-sky: #BDE0FF;
+    --color-ink: #221848;
+    --color-violet: #5B3FE0;
+  }
+
+  @layer base {
+    html {
+      font-size: clamp(14px, 0.9rem + 0.5vw, 18px);
+    }
+  }
