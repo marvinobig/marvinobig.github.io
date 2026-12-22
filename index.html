@@ -232,23 +232,51 @@
         </section>
       </main>
       <hr class="my-6 border-t-4 border-dotted border-ink/30" />
-      <footer>
-        <section id="kontakt">
-          <div></div>
-          <div>
-            <h2>Lass uns reden.</h2>
-            <a href=""></a>
-            <a href=""></a>
+      <footer class="flex flex-col gap-6 pb-5">
+        <section id="kontakt" class="grid gap-6 md:grid-cols-12">
+          <div class="bg-sky text-ink rounded-3xl md:col-span-8 p-8">
+            <h2 class="font-extrabold text-3xl md:text-4xl">
+              Github-Aktivität
+            </h2>
+            <div></div>
+          </div>
+          <div
+            class="relative isolate overflow-hidden bg-ink text-white rounded-3xl p-8 md:col-span-4"
+          >
+            <div
+              class="absolute -bottom-24 -right-24 -z-10 size-64 rounded-full border-2 border-dotted border-lavender/50"
+            ></div>
+            <div
+              class="absolute -bottom-40 -right-40 -z-10 size-96 rounded-full border-2 border-dotted border-lavender/50"
+            ></div>
+
+            <h2 class="text-3xl md:text-6xl font-extrabold">Lass uns reden.</h2>
+            <div class="flex md:flex-col gap-2 mt-5">
+              <a
+                class="bg-lavender text-ink font-bold py-3 px-4 text-center rounded-3xl"
+                href="https://www.linkedin.com/in/marvin-obigwilo/"
+                target="_blank"
+                >Linkedin</a
+              >
+              <a
+                class="border-3 border-lavender bg-transparent text-white font-bold py-3 px-4 text-center rounded-3xl"
+                href="https://github.com/marvinobig"
+                target="_blank"
+                >Github</a
+              >
+            </div>
           </div>
         </section>
-        <section>
-          <div>
-            <span></span>
-            <p>2026 Marvin Obigwilo</p>
+        <section class="flex justify-between gap-6 text-[0.9rem]">
+          <div class="flex justify-between items-center gap-2">
+            <span>&copy;</span>
+            <p class="capitalize font-bold">2026 Marvin Obigwilo</p>
           </div>
-          <div>
-            <span></span>
-            <p>m.o developer</p>
+          <div class="flex justify-between items-center gap-2">
+            <span
+              class="border-2 border-dotted p-2 rounded-full aspect-square w-6"
+            ></span>
+            <p class="capitalize font-bold">m.o developer</p>
           </div>
         </section>
       </footer>
