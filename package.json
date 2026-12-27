@@ -1,19 +1,9 @@
 {
-    "name": "marvinobig.github.io",
-    "version": "1.0.0",
-    "homepage": "https://marvinobig.github.io/",
-    "scripts": {
-        "serve": "npx @11ty/eleventy --serve",
-        "build": "npx @11ty/eleventy",
-        "build-css": "npx mix --production",
-        "watch-css": "npx mix watch"
-    },
-    "devDependencies": {
-        "@11ty/eleventy": "^3.0.0"
-    },
-    "type": "module",
-    "dependencies": {
-        "@11ty/eleventy-plugin-rss": "^2.0.3",
-        "eleventy-plugin-embed-everything": "^1.20.0"
-    }
+  "scripts": {
+    "twcss": "npx @tailwindcss/cli -i ./src/css/input.css -o ./src/css/output.css --watch"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
 }

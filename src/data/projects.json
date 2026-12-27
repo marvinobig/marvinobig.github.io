@@ -1,0 +1,20 @@
+[
+  {
+    "id": "projekt-1",
+    "title": "Nordlicht – JavaScript Landing Page",
+    "description": "JavaScript Powered Landing Page",
+    "link": "https://marvinobig.github.io/jsLandingPage/"
+  },
+  {
+    "id": "projekt-2",
+    "title": "LUMA – Produktseite",
+    "description": "TailwindCSS Styled Landing Page",
+    "link": "https://marvinobig.github.io/landingPageTWCSS/"
+  },
+  {
+    "id": "projekt-3",
+    "title": "Nova – Landing Page",
+    "description": "A responsive landing page for Nova, built as a design-to-code project.",
+    "link": "https://marvinobig.github.io/landingPage/"
+  }
+]
