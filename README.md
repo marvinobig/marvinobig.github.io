@@ -1,6 +1,6 @@
 # Portfolio & Blog
 
-[View](https://marvinobig.online/).
+[View](https://marvinobig.github.io/).
 
 ## Languages/Tools used
 
