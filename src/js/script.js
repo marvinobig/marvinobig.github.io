@@ -33,11 +33,11 @@ function calculateLanguages(repos, repoLanguageCount) {
   return Object.entries(repoLanguageCount).sort((a, b) => b[1] - a[1])
 }
 
-function renderLanguages(languages) {
-  const container = document.querySelector("#repo-languages");
+function renderChips(containerId, names) {
+  const container = document.querySelector(`#${containerId}`);
   container.replaceChildren();
 
-  languages.forEach(([name]) => {
+  names.forEach((name) => {
     const chip = document.createElement("div");
     chip.className =
       "bg-white w-fit py-3 px-4 rounded-3xl flex gap-2 items-center";
@@ -69,8 +69,10 @@ async function main() {
   const repos = await getData(
     "https://api.github.com/users/marvinobig/repos?per_page=100",
   )
-  const sortedRepoLanguages = calculateLanguages(repos, repoLanguageCount)
-  renderLanguages(sortedRepoLanguages);
+  const sortedRepoLanguages = calculateLanguages(repos, repoLanguageCount).map(([name]) => name);
+  console.log(sortedRepoLanguages);
+  
+  renderChips("repo-languages", sortedRepoLanguages);
 }
 
 main().catch((error) => {
