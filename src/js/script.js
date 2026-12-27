@@ -13,7 +13,8 @@ function textContentChanger(id, value) {
   element.textContent = value.toLocaleString("de-DE");;
 }
 
-function calculateLanguages(repos, repoLanguageCount) {
+function calculateLanguages(repos) {
+  const repoLanguageCount = {}
   const repoLanguages = repos.filter((repo) => {
     return repo.fork !== true
   });
@@ -54,27 +55,85 @@ function renderChips(containerId, names) {
   });
 }
 
-async function main() {
-  const repoLanguageCount = {};
-  const { public_repos } = await getData(
-    "https://api.github.com/users/marvinobig",
-  );
-  textContentChanger("repos", public_repos);
-
-  const { total_count } = await getData(
-    "https://api.github.com/search/commits?q=author:marvinobig",
-  );
-  textContentChanger("commits", total_count);
-
-  const repos = await getData(
-    "https://api.github.com/users/marvinobig/repos?per_page=100",
-  )
-  const sortedRepoLanguages = calculateLanguages(repos, repoLanguageCount).map(([name]) => name);
-  console.log(sortedRepoLanguages);
+function updateProject(project) {
+  const article = document.querySelector(`#${project.id}`);
   
-  renderChips("repo-languages", sortedRepoLanguages);
+  if (!article) return;
+
+  article.querySelector("h3").textContent = project.title;
+  article.querySelector(":scope > p").textContent = project.description;
+
+  const link = article.querySelector("a");
+  link.href = project.link;
 }
 
-main().catch((error) => {
-  console.error(error);
-});
+async function loadProjects() {
+  try {
+    const projects = await getData("./src/data/projects.json");
+    projects.forEach(updateProject);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+async function loadRepoCount() {
+  try {
+    const { public_repos } = await getData(
+      "https://api.github.com/users/marvinobig",
+    );
+    textContentChanger("repos", public_repos);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+async function loadCommitCount() {
+  try {
+    const { total_count } = await getData(
+      "https://api.github.com/search/commits?q=author:marvinobig",
+    );
+    textContentChanger("commits", total_count);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+async function loadLanguages() {
+  try {
+    const repos = await getData(
+      "https://api.github.com/users/marvinobig/repos?per_page=100",
+    );
+    const languages = calculateLanguages(repos).map(([name]) => name);
+    renderChips("repo-languages", languages);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+async function loadSkills() {
+  try {
+    const skills = await getData("./src/data/skills.json");
+    renderChips("skill-chips", skills.map((skill) => skill.skill));
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+async function loadProjects() {
+  try {
+    const projects = await getData("./src/data/projects.json");
+    projects.forEach(updateProject);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+function main() {
+  loadSkills();
+  loadProjects();
+  loadRepoCount();
+  loadCommitCount();
+  loadLanguages();
+}
+
+main();
