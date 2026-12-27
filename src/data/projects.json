@@ -1,0 +1,20 @@
+[
+  {
+    "id": "projekt-1",
+    "title": "[PROJEKTNAME]",
+    "description": "[Kurzbeschreibung: Idee, Umsetzung, Gelerntes]",
+    "link": "https://github.com/marvinobig"
+  },
+  {
+    "id": "projekt-2",
+    "title": "[PROJEKTNAME]",
+    "description": "[Kurzbeschreibung: Idee, Umsetzung, Gelerntes]",
+    "link": "https://github.com/marvinobig"
+  },
+  {
+    "id": "projekt-3",
+    "title": "[PROJEKTNAME]",
+    "description": "[Kurzbeschreibung: Idee, Umsetzung, Gelerntes]",
+    "link": "https://github.com/marvinobig"
+  }
+]
