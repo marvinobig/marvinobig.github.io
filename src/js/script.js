@@ -13,7 +13,49 @@ function textContentChanger(id, value) {
   element.textContent = value.toLocaleString("de-DE");;
 }
 
+function calculateLanguages(repos, repoLanguageCount) {
+  const repoLanguages = repos.filter((repo) => {
+    return repo.fork !== true
+  });
+
+  repoLanguages.forEach((repo) => {
+    const language = repo.language;
+
+    if (language !== null) {
+      if (!(language in repoLanguageCount)) {
+        repoLanguageCount[language] = 1;
+      } else {
+        repoLanguageCount[language] += 1;
+      }
+    }
+  });
+
+  return Object.entries(repoLanguageCount).sort((a, b) => b[1] - a[1])
+}
+
+function renderLanguages(languages) {
+  const container = document.querySelector("#repo-languages");
+  container.replaceChildren();
+
+  languages.forEach(([name]) => {
+    const chip = document.createElement("div");
+    chip.className =
+      "bg-white w-fit py-3 px-4 rounded-3xl flex gap-2 items-center";
+
+    const dot = document.createElement("span");
+    dot.className = "border-2 border-dotted p-2 rounded-full";
+
+    const label = document.createElement("p");
+    label.className = "capitalize font-semibold";
+    label.textContent = name;
+
+    chip.append(dot, label);
+    container.append(chip);
+  });
+}
+
 async function main() {
+  const repoLanguageCount = {};
   const { public_repos } = await getData(
     "https://api.github.com/users/marvinobig",
   );
@@ -23,6 +65,12 @@ async function main() {
     "https://api.github.com/search/commits?q=author:marvinobig",
   );
   textContentChanger("commits", total_count);
+
+  const repos = await getData(
+    "https://api.github.com/users/marvinobig/repos?per_page=100",
+  )
+  const sortedRepoLanguages = calculateLanguages(repos, repoLanguageCount)
+  renderLanguages(sortedRepoLanguages);
 }
 
 main().catch((error) => {
